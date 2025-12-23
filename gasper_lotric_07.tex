@@ -1,0 +1,332 @@
+\documentclass[a4paper, 12pt, slovene]{article}
+\usepackage[slovene]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{caption}
+\captionsetup{font=footnotesize}
+\usepackage{fullpage}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{wrapfig}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{subcaption}
+\newcommand*\diff{\mathop{}\!\mathrm{d}}
+\newcommand*\Diff[1]{\mathop{}\!\mathrm{d^#1}}
+\newcommand*\difft{\mathop{}\!\ddot{ }}
+\usepackage{float}
+\usepackage{mathrsfs}
+\usepackage{fancyvrb}
+
+
+\newcommand{\Ai}{\mathrm{Ai}}
+\newcommand{\Bi}{\mathrm{Bi}}
+
+\renewcommand{\Re}{\mathop{\rm Re}\nolimits}
+\renewcommand{\Im}{\mathop{\rm Im}\nolimits}
+\newcommand{\Tr}{\mathop{\rm Tr}\nolimits}
+\newcommand{\diag}{\mathop{\rm diag}\nolimits}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ddd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\lag}{\mathcal{L}\!}
+\newcommand{\ham}{\mathcal{H}\!}
+\newcommand{\four}[1]{\mathcal{F}\!\left(#1\right)}
+\newcommand{\bigO}[1]{\mathcal{O}\!\left(#1\right)}
+\newcommand{\sh}{\mathop{\rm sinh}\nolimits}
+\newcommand{\ch}{\mathop{\rm cosh}\nolimits}
+\renewcommand{\th}{\mathop{\rm tanh}\nolimits}
+\newcommand{\erf}{\mathop{\rm erf}\nolimits}
+\newcommand{\erfc}{\mathop{\rm erfc}\nolimits}
+\newcommand{\sinc}{\mathop{\rm sinc}\nolimits}
+\newcommand{\rect}{\mathop{\rm rect}\nolimits}
+\newcommand{\ee}[1]{\cdot 10^{#1}}
+\newcommand{\inv}[1]{\left(#1\right)^{-1}}
+\newcommand{\invf}[1]{\frac{1}{#1}}
+\newcommand{\sqr}[1]{\left(#1\right)^2}
+\newcommand{\half}{\frac{1}{2}}
+\newcommand{\thalf}{\tfrac{1}{2}}
+\newcommand{\pd}{\partial}
+\newcommand{\Dd}[3][{}]{\frac{\ddd^{#1} #2}{\ddd #3^{#1}}}
+\newcommand{\Pd}[3][{}]{\frac{\pd^{#1} #2}{\pd #3^{#1}}}
+\newcommand{\avg}[1]{\left\langle#1\right\rangle}
+\newcommand{\norm}[1]{\left\Vert #1 \right\Vert}
+\newcommand{\braket}[2]{\left\langle #1 \vert#2 \right\rangle}
+\newcommand{\obraket}[3]{\left\langle #1 \vert #2 \vert #3 \right \rangle}
+\newcommand{\hex}[1]{\texttt{0x#1}}
+
+\renewcommand{\iint}{\mathop{\int\mkern-13mu\int}}
+\renewcommand{\iiint}{\mathop{\int\mkern-13mu\int\mkern-13mu\int}}
+\newcommand{\oiint}{\mathop{{\int\mkern-15mu\int}\mkern-21mu\raisebox{0.3ex}{$\bigcirc$}}}
+
+\newcommand{\wunderbrace}[2]{\vphantom{#1}\smash{\underbrace{#1}_{#2}}}
+
+\renewcommand{\vec}[1]{\overset{\smash{\hbox{\raise -0.42ex\hbox{$\scriptscriptstyle\rightharpoonup$}}}}{#1}}
+\newcommand{\bec}[1]{\mathbf{#1}}
+
+
+
+\begin{document}
+
+\begin{titlepage}
+\title{\textsc{Newtonov zakon} \\[1ex] \large Sedma naloga pri predmetu Matematično-fizikalni praktikum}
+\author{Gašper Lotrič, 28191019}
+\date{6. december 2021}
+
+\maketitle
+\end{titlepage}
+
+\tableofcontents
+\pagebreak
+
+
+\section{Uvod}
+Gibanje masne točke v polju sil v eni dimenziji opišemo z diferencialno enačbo drugega reda, z Newtonovim zakonom
+\begin{equation*}
+m\, \Dd[2]{x}{t} = F \>.
+\end{equation*}
+Enačba je seveda enakovredna sistemu enačb prvega reda
+\[
+m\, \Dd{x}{t} = p \;, \qquad \Dd{p}{t} = F
+\]
+in tako jo tudi rešujemo: kot sistem dveh enačb prvega reda.
+
+Seveda morajo biti na voljo tudi ustrezni začetni pogoji, tipično $x(t=0)=x_0$ in $dx/dt=v(t=0)=v_0$. Splošnejše gre tu za sistem diferencialnih enačb drugega reda:
+\[
+\Dd[n]{y}{x} = f(x,y,y',y'',...),
+\]
+ki ga lahko prevedemo na sistem enačb prvega reda z uvedbo novih spremenljivk v slogu gibalne količine pri Netwonovi enačbi ($y'=v,y''=z,...$).
+
+Z nekaj truda se da eksplicitno dokazati, mi pa lahko privzamemo, da so metode za reševanje enačb hoda (Runge-Kutta 4. reda, prediktor-korektor... ) neposredno uporabne za reševanje takšnih sistemov enačb in torej aplikabilne v poljubno dimenzijah, kar naj bi v principu zadovoljilo večino naših zahtev.
+
+Obstaja še posebna kategorija tako imenovanih \emph{simplektičnih} metod, za enačbe, kjer je $f$ le funkcija koordinat, $f(y)$, ki (približno) ohranjajo tudi Hamiltonian, torej energijo sistema. Najbolj znana metoda je Verlet/St\"ormer/Encke metoda, ki je globalno natančna do drugega reda in ki točno ohranja tudi vrtilno količino sistema (če je ta v danem problemu smiselna). Rešujemo torej za vsak diskretni korak $n$ velikosti $h$, $x_n=x_0+n \cdot h$:
+\[
+\Dd[2]{y}{x} = f(y)
+\]
+in pri diskretizaciji dobimo recept za korak $y_n$ in $v_n=y'_n$:
+\begin{eqnarray*}
+y_{n+1} &=& y_n + h \cdot v_n + \frac{h^2}{2} \cdot f(y_n) \\
+v_{n+1} &=& v_n +  \frac{h}{2} \cdot \left[ f(y_n) + f(y_{n+1}) \right].
+\end{eqnarray*}
+Alternativno lahko to shemo zapišemo tudi s pomočjo dodatnih vmesnih točk in preskakujemo med lego in hitrostjo z zamikom h/2 (od tod angleško ime 'leapfrog' za ta zapis):
+\begin{eqnarray*}
+y_{n+1} &=& y_n + h \cdot v_{n+1/2} \\
+v_{n+3/2} &=& v_{n+1/2} + h \cdot f(y_{n+1}).
+\end{eqnarray*}
+
+
+V še enem drugačnem zapisu je metoda poznana tudi kot metoda ``Središčne razlike'' (Central Difference Method, CDM), če nas hitrost ne zanima:
+\[
+y_{n+1} - 2 y_n + y_{n-1} = h^2 \cdot f(y_n),
+\]
+kjer prvo točko $y_1$ izračunamo po originalni shemi. Metodo CDM lahko uporabljamo tudi za primere, ko je f tudi funkcija 'časa' x, f(x,y), le da tu simplektičnost ni zagotovljena (in tudi verjetno ne relevantna).
+Za simplektične metode višjih redov je na voljo na primer Forest-Ruth metoda ali Position Extended Forest-Ruth Like (PEFRL) metoda, ki sta obe globalno četrtega reda in enostavni za implementacijo.
+
+
+\subsection{Naloga} Čim več metod uporabi za izračun nihanja matematičnega nihala z začetnim pogojem  $\theta(0)= \theta_0 = 1$,$\dot{\theta}(0)=0$. Poišči korak, ki zadošča za natančnost na 3 mesta. Primerjaj tudi periodično stabilnost shem: pusti, naj teče račun čez 10
+ali 20 nihajev in poglej, kako se amplitude nihajev sistematično kvarijo. Pomagaš si lahko tudi tako, da občasno izračunaš energijo $E \propto  1-\cos \theta + \frac{\dot{\theta}^2 }{2 \omega_0^2} $. Nariši tudi ustrezne fazne portrete!. Z analitično rešitvijo dobimo za nihajni čas $\frac{4}{\omega_0} K\left(\sin^2\frac{\theta_0}{2}\right)$, kjer je $K(m)$ popolni eliptični integral prve vrste, ki je v SciPy knjižnici in v članku na spletni učilnici podan z:
+\[
+K(m)=\int\limits_{0}^{1} \frac{d z}{\sqrt{\left(1-z^{2}\right)\left(1-m z^{2}\right)}} = \int\limits_{0}^{\frac{\pi}{2}} \frac{d u}{\sqrt{\left(1-m \sin^2{u}\right)}}
+\] 
+Previdno, obstaja tudi definicija z $m^2$ v integralu - potem je prav $K\left(\sin\frac{\theta_0}{2}\right)$, brez kvadrata (npr že v Wikipediji)! %K(\sin 0.5) = 1.67499$. 
+
+(Dodatno lahko tudi sprogramirate eliptični integral, ki je analitična rešitev dane enačbe ali pa ga vzamete iz ustreznih programskih knjižnjic).
+
+
+\subsection{Dodatna naloga}
+Razišči še resonančno krivuljo vzbujenega dušenega matematičnega nihala \begin{equation*}
+\Dd[2]{x}{t} + \beta\Dd{x}{t}+ \sin x = v\cos\omega_0t\>,
+\end{equation*}
+kjer je $\beta$ koeficient dušenja, $v$ in $\omega_0$ pa amplituda in frekvenca vzbujanja.  Opazuj obnašanje odklonov in hitrosti nihala pri dušenju $\beta=0.5$, vzbujevalni frekvenci $\omega_0=2/3$ in amplitudo vzbujanja na območju $0.5 < v < 1.5$. Poskusi opaziti histerezno obnašanje resonančne krivulje pri velikih amplitudah vzbujanja (Landau, Lifšic, CTP, Vol.~1, {\sl Mechanics\/}).
+
+
+
+
+\section{Matematično nihalo}
+V prvem delu naloge bom z različnimi numeričnimi metodamireševal problem matematičnega nihala.
+\begin{equation}
+m\frac{\diff^2x}{\diff t^2} = -\frac{g}{l}\sin x.
+\label{eq:matnih}
+\end{equation}
+Parametre nihala bom najprej nsatavil tako, da bo perioda nihannja enaka 1. Nihajni čas je enak $t = \frac{4}{\omega_0}K(\sin^2\frac{x_0}{2}$, kjer je $\omega_0 = \sqrt{g/l}$. Željeno dolžino periode bom dosegel s spreminjanjem parametra $l$. Za reševanje problema matematičnega nihala bom uporabil Eulerjevo, Heunovo, Runge-Kutta četrtega reda, Verlet-St{\"o}rmer-Encke in PEFRL metode. Na sliki \ref{f:primerjava} so prikazane vse metode na eni periodi.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{grafi/primerjava0.05.pdf}
+\caption{Primerjava rešitev z različnimi metodami na eni periodi pri $h=0.05$.}
+\label{f:primerjava}
+\end{figure}
+
+
+
+\subsection{Časovna zahtevnost}
+Kompleksnost metod se kaže v različnih časovnih odvisnostih. Časi računanja enega nihaja v odvisnosti od $h$ za različne metode so prikazani na sliki \ref{f:time}.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{grafi/cas.pdf}
+\caption{Časovna zahtevnost metod v odvisnosti od dolžine koraka $h$. Logaritemsko logaritemska sakala.}
+\label{f:time}
+\end{figure}
+Red časovne odvisnosti je za vseh pet metod enak, razlike pa se pokažejo v hitrostih posameznih korakov. 
+
+
+\subsection{Napaka odmika}
+Iz slike \ref{f:primerjava} težko izvemo več o obnašanju napake metod. Za razliko od prejšnje naloge, tokrat ne poznamo analitične reštive in je merjenje napake malo zahtevnejše. Ker nihalo vedno ponavlja svoje gibanje, bi se moralo po vsaki periodi vrniti nazaj na zažetno točko. Pogledal bom, koliko jo zgrešimo za vsako metodo pri različno dolgih korakih $h\in[10^{-5}, 0.5]$. Odvisnost napake od dolžine koraka sem narisal na sliki \ref{f:err-x}. Rdeča črta predstavlja zahtevano natančnost $10^{-3}$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{grafi/napake.pdf}
+\caption{Napake rešitev za različne metode po eni periodi v odvisnosti od dolžine koraka $h$.}
+\label{f:err-x}
+\end{figure}
+za Eulerjevo metodo napaka pade pod mejo $10^{-3}$ s korakom krajšim od približno $3\cdot10^{-5}$, za ostale metode pa krajšim od približno $8\cdot10^{-3}$. Napaka Eulerjeve metode pada najpočasneje, vse ostale pa približno enako hitro. Pri $h\approx0.5$ napaka Eulerjeve in Heunove metode drastično pade in potem spet naraste. 
+
+
+\subsection{Napaka energije}
+Še ena metoda opazovanja napake je primerjava energije nihala. Izračunamo jo lahko hitro kot $E = 1-\cos x + \frac{\dot{x}}{2\omega_0}$. ker obravnavam nedušeno nihalo brez vzbujanja, bi morala energija ostajati vedno enaka. Razliko od začetne energije sem računal za čase do 20 nihajev in prikazal na sliki \ref{f:e-err}. 
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/e-err-0.05-15-obicne.pdf}
+	\caption{Napake energije v logaritemski skali za metode za reševanje enačb hoda.}
+	\label{f:e-err-nav}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/e-err-0.05-15-sim.pdf}
+	\caption{Napake energije v logaritemski skali za simplektični metodi.}
+	\label{f:e-err-sim}
+\end{subfigure}
+\caption{Napake energije v logaritemski skali.}
+\label{f:e-err}
+\end{figure}
+
+Tu vidimo bistveno prednost simplektičnih metod, saj obe s časom ohranjata napako energije, pri ostalih treh pa ta narašča. napako energije se lepo opazi tudi na faznih diagramih, kjer se pri spreminjanju energije orbite krčijo ali širijo.
+
+
+
+\subsection{Fazni portret}
+Zelo lep prikaz kvarjenja rešitev je fazni portret, oziroma graf $v(x)$. Na sliki 5 sem zbral fazne portrete vseh metod pri pri parametrih, ki lepo opišejo dogajanje. Opazimo spreminjanje orbit pri nesimplektičnih metodah in stalni orbiti na grafih \ref{f:pefrl} in \ref{f:verlet}. \par\vspace{5mm}
+
+Zadnji dve orbiti kot po pričakovanjih ostajata enaki. Orbiti Eulerjeve metode in Heunove metode se širita in počasi ju odnese daleč proč. Za razliko pa se orbita pri RK4 metodi krči, torej se energija izgublja.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/fazni-portret-Euler0.015.pdf}
+	\caption{Eulereva metoda po petih periodah, $h = 0.015$.}
+	\label{f:euler}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/fazni-portret-Heun-0.05-time50.0.pdf}
+	\caption{Heunova metoda po 50 periodah, $h = 0.05$.}
+	\label{f:heun}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/fazni-portret-RK4-0.1-time100.0.pdf}
+	\caption{RK4 metoda po 100 periodah, $h = 0.1$.}
+	\label{f:rk4}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/fazni-portret-PEFRL0.015.pdf}
+	\caption{Verlet-St{\"o}rmer-Encke metoda, $h = 0.015$.}
+	\label{f:pefrl}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/fazni-portret-Verlet0.015.pdf}
+	\caption{PEFRL metoda, $h = 0.015$.}
+	\label{f:verlet}
+\end{subfigure}
+\label{f:fazni}
+\caption{Fazni portreti matematičnega nihala (graf $v(x)$) za pet različnih metod.}
+\end{figure}
+
+
+\section{Vzbujeno dušeno nihalo}
+Pri simuliranju obnašanja sušenega nihala z vzbujanjem sem posegel kar po metodi \texttt{integrate.odeint()} iz knjižnice \texttt{scipy}. Narisal sem par primerov nihanj za različne vrednosti amplitud vzbujanja $v$ in rezlične frekvence vzbujanja $\omega_0$. Ko sem rešil enačbo
+\begin{equation}
+\frac{d^2x}{dt^2}+\beta\frac{dx}{dt}+\sin x = v \cos \omega_0 t
+\label{eq:vzb-dus}
+\end{equation}
+sem dobil diagrame prikazane na sliki 6. Opazoval sem odvisnost od amplitude vzbujanja $v$ pri istih pogojih $\beta=0.5$ in $\omega_0=\frac{2}{3}$.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/vsiljeno-primer-0.6666666666666666-0.5.pdf}
+	\caption{Vsiljeno nihanje: $\beta=0.5$, $v=0.5$, $\omega_0=\frac{2}{3}$.}
+	\label{f:vza}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/vsiljeno-primer-0.6666666666666666-1.0.pdf}
+	\caption{Vsiljeno nihanje: $\beta=0.5$, $v=1.0$, $\omega_0=\frac{2}{3}$.}
+	\label{f:vzb}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/vsiljeno-primer-0.6666666666666666-1.1.pdf}
+	\caption{Vsiljeno nihanje: $\beta=0.5$, $v=1.1$, $\omega_0=\frac{2}{3}$.}
+	\label{f:vzc}
+\end{subfigure}
+\begin{subfigure}{0.49\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/vsiljeno-primer-0.6666666666666666-1.5.pdf}
+	\caption{Vsiljeno nihanje: $\beta=0.5$, $v=1.5$, $\omega_0=\frac{2}{3}$.}
+	\label{f:vzd}
+\end{subfigure}
+\label{f:vzbujen}
+\caption{Prikazi nihanja odmika in hitrosti vzbujenega dušenega nihala za različne parametre.}
+\end{figure}
+
+Dogajanje pri tem nihalu je veliko bolj zanimivo. Dokler je $v < 1$, je nihanje periodično, ko pa ta paremater večamo, postane vse skupaj bolj zapleteno. Odmik nihala naraste, hitrost pa kljub temu ostaja majhna. Na sliki 7 so še tri resonančne krivulje pri različnih parametrih $v$. 
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.325\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/amplitude-2.pdf}
+	\caption{Resonančna krivulja: $v=0.66$.}
+	\label{f:res3}
+\end{subfigure}
+\begin{subfigure}{0.325\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/amplitude-3.pdf}
+	\caption{Resonančna krivulja: $v=0.73$.}
+	\label{f:res4}
+\end{subfigure}
+\begin{subfigure}{0.325\textwidth}
+	\centering
+	\includegraphics[width=0.95\textwidth]{grafi/amplitude-4.pdf}
+	\caption{Resonančna krivulja: $v=0.81$.}
+	\label{f:res5}
+\end{subfigure}
+\label{f:resonanca}
+\caption{Resonančne krivulje za vzbujeno dušeno nihalo.}
+\end{figure}
+
+Lepo je opazna vedno strmejši desni del, in na sliki \ref{f:res5} že skorajšen skok na vrh resonančne krivulje. Ta skok se pojavi, ker se analitična rešitev ''zloži sama pod sebe'' in tam predstavlja nefizikalno obnašanje.
+
+
+\section{Zaključek}
+Pri reševanju te naloge sem se ukvarjalz numeričnimi metodami za reševanje diferencialnih enačb drugega reda. Reševal sem problem matematičnega nihala, potem pa še, če je to nihalo dušeno in in ga vzbujamo. Preveril sem napake petih numeričnih metod, njihovo časovno zahtevnost in periodično stabilnost. \par\vspace{5mm}
+
+Spoznal sem nove simplektične metode za reševanje diferencialnih enačb, ki približno ohranjajo tudi Hamiltonian. Stabilnost rešitve nihala je bila odvisna od izbire koraka $h$ in natančnosti metode. Najbolje se je v tem priemru izkazala Verlet-St{\"o}rmer-Encke meteoda, saj je najhitrejša ima majhno napako odmika in lepo ohranja orbite faznih portretov. \par\vspace{5mm}
+
+Zanimivo je, da nekatere od metod, ki jih poznam že od naloge Enačbe hoda, s časom izgubljajo energijo, drugim pa ta narašča. 
+
+
+
+\end{document}

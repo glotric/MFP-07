@@ -1,0 +1,11 @@
+\babel@toc {slovene}{}
+\contentsline {section}{\numberline {1}Uvod}{2}%
+\contentsline {subsection}{\numberline {1.1}Naloga}{3}%
+\contentsline {subsection}{\numberline {1.2}Dodatna naloga}{3}%
+\contentsline {section}{\numberline {2}Matematično nihalo}{3}%
+\contentsline {subsection}{\numberline {2.1}Časovna zahtevnost}{4}%
+\contentsline {subsection}{\numberline {2.2}Napaka odmika}{5}%
+\contentsline {subsection}{\numberline {2.3}Napaka energije}{5}%
+\contentsline {subsection}{\numberline {2.4}Fazni portret}{6}%
+\contentsline {section}{\numberline {3}Vzbujeno dušeno nihalo}{7}%
+\contentsline {section}{\numberline {4}Zaključek}{9}%
